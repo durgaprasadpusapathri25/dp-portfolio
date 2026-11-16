@@ -1437,7 +1437,7 @@ export default function AdminDashboard() {
         minHeight: '100vh',
         background: '#080808',
         color: '#F5F5F1',
-        fontFamily: 'Inter, Arial, sans-serif',
+        fontFamily: 'Arial, Helvetica, sans-serif',
       }}
     >
       <style>{`
@@ -1625,7 +1625,7 @@ export default function AdminDashboard() {
 
               <h1
                 style={{
-                  fontFamily: 'Georgia, serif',
+                  fontFamily: 'Impact, Arial Narrow, Arial, sans-serif',
                   fontSize: 'clamp(27px, 4vw, 39px)',
                   margin: 0,
                 }}
@@ -1722,7 +1722,7 @@ export default function AdminDashboard() {
               )}
 
               <div className="dp-admin-card" style={{ marginTop: 25 }}>
-                <h2 style={{ color: accent, fontFamily: 'Georgia, serif', fontSize: 21 }}>
+                <h2 style={{ color: accent, fontFamily: 'Impact, Arial Narrow, Arial, sans-serif', fontSize: 21 }}>
                   Recent Activity
                 </h2>
                 {overviewLoading ? (
@@ -1752,7 +1752,7 @@ export default function AdminDashboard() {
                 <h2
                   style={{
                     color: accent,
-                    fontFamily: 'Georgia, serif',
+                    fontFamily: 'Impact, Arial Narrow, Arial, sans-serif',
                     fontSize: 23,
                     marginTop: 0,
                   }}
@@ -1937,7 +1937,7 @@ export default function AdminDashboard() {
                 <h2
                   style={{
                     color: accent,
-                    fontFamily: 'Georgia, serif',
+                    fontFamily: 'Impact, Arial Narrow, Arial, sans-serif',
                     fontSize: 23,
                     marginTop: 0,
                   }}
@@ -2056,7 +2056,7 @@ export default function AdminDashboard() {
                 <h2
                   style={{
                     color: accent,
-                    fontFamily: 'Georgia, serif',
+                    fontFamily: 'Impact, Arial Narrow, Arial, sans-serif',
                     fontSize: 23,
                     marginTop: 0,
                   }}
@@ -2290,7 +2290,7 @@ export default function AdminDashboard() {
                 <h2
                   style={{
                     color: accent,
-                    fontFamily: 'Georgia, serif',
+                    fontFamily: 'Impact, Arial Narrow, Arial, sans-serif',
                     fontSize: 23,
                     marginTop: 0,
                   }}
@@ -2413,7 +2413,7 @@ export default function AdminDashboard() {
           ) : activeSection === 'Payments' ? (
             <>
               <section className="dp-admin-card" style={{ marginBottom: 22 }}>
-                <h2 style={{ color: accent, fontFamily: 'Georgia, serif', fontSize: 23, marginTop: 0 }}>
+                <h2 style={{ color: accent, fontFamily: 'Impact, Arial Narrow, Arial, sans-serif', fontSize: 23, marginTop: 0 }}>
                   {editingPaymentId ? 'Edit Payment' : 'Add Payment'}
                 </h2>
                 <p style={{ color: '#B3B3B3', fontSize: 13, lineHeight: 1.7 }}>
@@ -2485,7 +2485,7 @@ export default function AdminDashboard() {
               {paymentMessage && <div role="status" style={{ color: '#E50914', background: '#241416', border: '1px solid #3A3A3A', borderRadius: 9, padding: 14, marginBottom: 18, fontSize: 13 }}>{paymentMessage}</div>}
 
               <section className="dp-admin-card">
-                <h2 style={{ color: accent, fontFamily: 'Georgia, serif', fontSize: 23, marginTop: 0 }}>Payments List ({payments.length})</h2>
+                <h2 style={{ color: accent, fontFamily: 'Impact, Arial Narrow, Arial, sans-serif', fontSize: 23, marginTop: 0 }}>Payments List ({payments.length})</h2>
                 {paymentsLoading ? <p style={{ color: '#B3B3B3' }}>Loading payments...</p> : paymentError && payments.length === 0 ? <p style={{ color: '#B3B3B3', lineHeight: 1.7 }}>Unable to load payments. Please check the error above.</p> : payments.length === 0 ? <p style={{ color: '#B3B3B3', lineHeight: 1.7 }}>No payments have been recorded yet.</p> : (
                   <div className="dp-admin-table-wrap">
                     <table className="dp-admin-table" style={{ minWidth: 900 }}>
@@ -2518,7 +2518,7 @@ export default function AdminDashboard() {
               <h2
                 style={{
                   color: accent,
-                  fontFamily: 'Georgia, serif',
+                  fontFamily: 'Impact, Arial Narrow, Arial, sans-serif',
                   fontSize: 23,
                 }}
               >
@@ -2542,4 +2542,5 @@ export default function AdminDashboard() {
     </div>
   )
 }
+
 

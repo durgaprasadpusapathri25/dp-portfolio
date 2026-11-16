@@ -269,7 +269,7 @@ export default function PortfolioSection() {
     background: '#141414',
     color: '#F5F5F1',
     border: '1px solid #3A3A3A',
-    borderRadius: 8,
+    borderRadius: 4,
     padding: '12px 13px',
     marginTop: 7,
     fontSize: 14,
@@ -278,7 +278,7 @@ export default function PortfolioSection() {
   return (
     <div>
       <section className="dp-admin-card" style={{ marginBottom: 22 }}>
-        <h2 style={{ color: '#E50914', fontFamily: 'Georgia, serif', marginTop: 0 }}>
+        <h2 style={{ color: '#E50914', fontFamily: 'Impact, Arial Narrow, Arial, sans-serif', marginTop: 0 }}>
           {editingId ? 'Edit Portfolio Item' : 'Add to Portfolio'}
         </h2>
         <p style={{ color: '#B3B3B3', fontSize: 13, lineHeight: 1.7 }}>
@@ -393,7 +393,7 @@ export default function PortfolioSection() {
       </section>
 
       <section className="dp-admin-card">
-        <h2 style={{ color: '#E50914', fontFamily: 'Georgia, serif', marginTop: 0 }}>
+        <h2 style={{ color: '#E50914', fontFamily: 'Impact, Arial Narrow, Arial, sans-serif', marginTop: 0 }}>
           Portfolio Items ({items.length})
         </h2>
 
@@ -404,11 +404,11 @@ export default function PortfolioSection() {
         ) : (
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,240px),1fr))', gap: 16 }}>
             {items.map((item) => (
-              <article key={item.id} style={{ border: '1px solid #3A3A3A', borderRadius: 10, padding: 14 }}>
+              <article className="dp-portfolio-item" key={item.id} style={{ border: '1px solid #3A3A3A', borderRadius: 8, padding: 14, background: '#111111' }}>
                 {item.media_type === 'video' ? (
-                  <video src={item.media_url} controls style={{ width: '100%', maxHeight: 220 }} />
+                  <video src={item.media_url} controls style={{ width: '100%', height: 220, objectFit: 'cover', background: '#090909', borderRadius: 4 }} />
                 ) : (
-                  <img src={item.media_url} alt={item.alt_text ?? item.title} style={{ width: '100%', maxHeight: 220, objectFit: 'contain' }} />
+                  <img src={item.media_url} alt={item.alt_text ?? item.title} style={{ width: '100%', height: 220, objectFit: 'cover', background: '#090909', borderRadius: 4 }} />
                 )}
                 <h3 style={{ color: '#F5F5F1' }}>{item.title}</h3>
                 <p style={{ color: '#E50914' }}>{item.category}</p>
@@ -434,4 +434,5 @@ export default function PortfolioSection() {
     </div>
   )
 }
+
 

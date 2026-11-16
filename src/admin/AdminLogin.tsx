@@ -39,7 +39,7 @@ export default function AdminLogin() {
     width: '100%',
     padding: '15px',
     border: '1px solid rgba(229,9,20,0.35)',
-    borderRadius: '8px',
+    borderRadius: '4px',
     background: '#141414',
     color: '#ffffff',
     fontSize: '14px',
@@ -67,9 +67,9 @@ export default function AdminLogin() {
           maxWidth: '440px',
           padding: '42px 32px',
           border: '1px solid rgba(229,9,20,0.4)',
-          borderRadius: '18px',
-          background: 'linear-gradient(145deg, #181818, #111111)',
-          boxShadow: '0 25px 80px rgba(0,0,0,0.45)',
+          borderRadius: '10px',
+          background: 'linear-gradient(145deg, #181818, #101010)',
+          boxShadow: '0 25px 80px rgba(0,0,0,0.55), 0 0 34px rgba(229,9,20,0.10)',
           boxSizing: 'border-box',
         }}
       >
@@ -98,6 +98,9 @@ export default function AdminLogin() {
 
           <h1
             style={{
+              fontFamily: 'Impact, Arial Narrow, Arial, sans-serif',
+              fontWeight: 500,
+              letterSpacing: '0.4px',
               fontSize: 'clamp(26px, 5vw, 34px)',
               margin: '0 0 12px',
             }}
@@ -164,11 +167,12 @@ export default function AdminLogin() {
               marginTop: '30px',
               padding: '16px',
               border: 'none',
-              borderRadius: '8px',
-              background: 'linear-gradient(135deg, #E50914, #B20710)',
+              borderRadius: '4px',
+              background: '#E50914',
               color: '#FFFFFF',
               fontSize: '14px',
-              fontWeight: 700,
+              fontWeight: 800,
+              letterSpacing: '1px',
               cursor: loading ? 'wait' : 'pointer',
               opacity: loading ? 0.65 : 1,
             }}
@@ -206,4 +210,5 @@ export default function AdminLogin() {
     </main>
   )
 }
+
 

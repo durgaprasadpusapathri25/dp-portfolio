@@ -247,7 +247,7 @@ export default function ProjectsSection() {
     background: '#141414',
     color: '#F5F5F1',
     border: '1px solid #3A3A3A',
-    borderRadius: 8,
+    borderRadius: 5,
     padding: '12px 13px',
     outlineColor: accent,
     fontSize: 14,
@@ -263,14 +263,14 @@ export default function ProjectsSection() {
   const cardStyle: React.CSSProperties = {
     background: '#181818',
     border: '1px solid #3A3A3A',
-    borderRadius: 16,
+    borderRadius: 10,
     padding: 24,
     minWidth: 0,
   }
 
   const actionButtonStyle: React.CSSProperties = {
     border: '1px solid #E50914',
-    borderRadius: 7,
+    borderRadius: 5,
     padding: '8px 11px',
     background: '#181818',
     color: accent,
@@ -288,7 +288,7 @@ export default function ProjectsSection() {
         <h2
           style={{
             color: accent,
-            fontFamily: 'Georgia, serif',
+            fontFamily: "Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif",
             fontSize: 23,
             marginTop: 0,
           }}
@@ -447,7 +447,7 @@ export default function ProjectsSection() {
               disabled={saving || loading}
               style={{
                 border: '1px solid #E50914',
-                borderRadius: 8,
+                borderRadius: 5,
                 padding: '12px 18px',
                 background: '#E50914',
                 color: '#FFFFFF',
@@ -488,7 +488,7 @@ export default function ProjectsSection() {
             color: '#FFC3C3',
             background: '#281111',
             border: '1px solid #7A2222',
-            borderRadius: 9,
+            borderRadius: 6,
             padding: 14,
             marginBottom: 18,
             overflowWrap: 'anywhere',
@@ -506,7 +506,7 @@ export default function ProjectsSection() {
             color: '#E50914',
             background: '#241416',
             border: '1px solid #3A3A3A',
-            borderRadius: 9,
+            borderRadius: 6,
             padding: 14,
             marginBottom: 18,
             fontSize: 13,
@@ -520,7 +520,7 @@ export default function ProjectsSection() {
         <h2
           style={{
             color: accent,
-            fontFamily: 'Georgia, serif',
+            fontFamily: "Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif",
             fontSize: 23,
             marginTop: 0,
           }}
@@ -703,4 +703,6 @@ export default function ProjectsSection() {
     </div>
   )
 }
+
+
 

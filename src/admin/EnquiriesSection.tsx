@@ -209,7 +209,7 @@ export default function EnquiriesSection() {
   const panelStyle: React.CSSProperties = {
     background: '#181818',
     border: '1px solid #3A3A3A',
-    borderRadius: 16,
+    borderRadius: 9,
     padding: 22,
   }
 
@@ -222,7 +222,7 @@ export default function EnquiriesSection() {
 
   const buttonStyle: React.CSSProperties = {
     border: '1px solid #E50914',
-    borderRadius: 7,
+    borderRadius: 4,
     padding: '8px 10px',
     background: '#241416',
     color: '#E50914',
@@ -247,7 +247,7 @@ export default function EnquiriesSection() {
             <h2
               style={{
                 color: accent,
-                fontFamily: 'Georgia, serif',
+                fontFamily: 'Impact, Arial Narrow, Arial, sans-serif',
                 fontSize: 23,
                 margin: '0 0 8px',
               }}
@@ -317,7 +317,7 @@ export default function EnquiriesSection() {
         <h2
           style={{
             color: accent,
-            fontFamily: 'Georgia, serif',
+            fontFamily: 'Impact, Arial Narrow, Arial, sans-serif',
             fontSize: 22,
             marginTop: 0,
           }}
@@ -469,7 +469,7 @@ export default function EnquiriesSection() {
                                   : accent,
                             background: '#241416',
                             border: '1px solid #3A3A3A',
-                            borderRadius: 20,
+                            borderRadius: 4,
                             padding: '5px 9px',
                             fontSize: 12,
                             whiteSpace: 'nowrap',
@@ -526,6 +526,8 @@ export default function EnquiriesSection() {
                               style={{
                                 ...buttonStyle,
                                 color: '#D7D7D2',
+                                background: '#181818',
+                                borderColor: '#454545',
                               }}
                               disabled={busyEnquiryId !== null}
                               onClick={() =>
@@ -567,4 +569,5 @@ export default function EnquiriesSection() {
     </div>
   )
 }
+
 

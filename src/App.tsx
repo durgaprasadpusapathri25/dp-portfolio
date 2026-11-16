@@ -762,7 +762,7 @@ function App() {
           {portfolioLoading ? (
             <p
               style={{
-                color: '#aaa49a',
+                color: '#b8b8b8',
                 gridColumn: '1 / -1'
               }}
             >
@@ -771,7 +771,7 @@ function App() {
           ) : portfolioError ? (
             <p
               style={{
-                color: '#e4c78f',
+                color: '#f5f5f1',
                 gridColumn: '1 / -1'
               }}
             >
@@ -780,7 +780,7 @@ function App() {
           ) : projects.length === 0 ? (
             <p
               style={{
-                color: '#aaa49a',
+                color: '#b8b8b8',
                 gridColumn: '1 / -1'
               }}
             >
@@ -789,7 +789,7 @@ function App() {
           ) : visibleProjects.length === 0 ? (
             <p
               style={{
-                color: '#aaa49a',
+                color: '#b8b8b8',
                 gridColumn: '1 / -1'
               }}
             >
@@ -824,10 +824,10 @@ function App() {
                   padding: '16px',
                   boxSizing: 'border-box',
                   border:
-                    '1px solid rgba(214, 173, 96, 0.3)',
+                    '1px solid rgba(229, 9, 20, 0.35)',
                   borderRadius: '18px',
                   background:
-                    'linear-gradient(145deg, #1a1712, #100f0d)',
+                    'linear-gradient(145deg, #1b1113, #101010)',
                   boxShadow:
                     '0 20px 55px rgba(0, 0, 0, 0.25)',
                   overflow: 'hidden',
@@ -907,7 +907,7 @@ function App() {
                 >
                   <span
                     style={{
-                      color: '#c6a36a',
+                      color: '#e50914',
                       fontSize: '11px',
                       letterSpacing: '2px',
                       marginBottom: '12px'
@@ -918,7 +918,7 @@ function App() {
 
                   <h3
                     style={{
-                      color: '#f7f2e8',
+                      color: '#f5f5f1',
                       fontSize: 'clamp(22px, 3vw, 28px)',
                       margin: '0 0 12px'
                     }}
@@ -928,7 +928,7 @@ function App() {
 
                   <p
                     style={{
-                      color: '#aaa49a',
+                      color: '#b8b8b8',
                       lineHeight: 1.8,
                       margin: 0,
                       fontSize: '14px'
@@ -951,10 +951,10 @@ function App() {
                         key={tag}
                         style={{
                           border:
-                            '1px solid rgba(214, 173, 96, 0.25)',
+                            '1px solid rgba(229, 9, 20, 0.3)',
                           borderRadius: '30px',
                           padding: '7px 11px',
-                          color: '#d8b778',
+                          color: '#f5f5f1',
                           fontSize: '11px'
                         }}
                       >
@@ -965,7 +965,7 @@ function App() {
 
                   <span
                     style={{
-                      color: '#e4c78f',
+                      color: '#f5f5f1',
                       fontSize: '13px',
                       fontWeight: 600,
                       marginTop: '22px'
@@ -1059,7 +1059,7 @@ function App() {
                   alignItems: 'center',
                   justifyContent: 'center',
                   border:
-                    '1px solid rgba(214, 173, 96, 0.3)',
+                    '1px solid rgba(229, 9, 20, 0.35)',
                   borderRadius: '12px'
                 }}
               >
@@ -1221,10 +1221,10 @@ function App() {
                       boxSizing: 'border-box',
                       padding: '32px 25px',
                       border:
-                        '1px solid rgba(214, 173, 96, 0.28)',
+                        '1px solid rgba(229, 9, 20, 0.3)',
                       borderRadius: '14px',
                       background:
-                        'linear-gradient(145deg, #1a1712, #100f0d)',
+                        'linear-gradient(145deg, #1b1113, #101010)',
                       textDecoration: 'none',
                       textAlign: 'left',
                       display: 'flex',
@@ -1236,7 +1236,7 @@ function App() {
                   >
                     <span
                       style={{
-                        color: '#c6a36a',
+                        color: '#e50914',
                         fontSize: '12px',
                         letterSpacing: '3px'
                       }}
@@ -1246,7 +1246,7 @@ function App() {
 
                     <h3
                       style={{
-                        color: '#f7f2e8',
+                        color: '#f5f5f1',
                         fontSize: '24px',
                         margin: 0
                       }}
@@ -1256,7 +1256,7 @@ function App() {
 
                     <p
                       style={{
-                        color: '#aaa49a',
+                        color: '#b8b8b8',
                         lineHeight: 1.7,
                         margin: 0
                       }}
@@ -1266,7 +1266,7 @@ function App() {
 
                     <span
                       style={{
-                        color: '#e9dfce',
+                        color: '#f5f5f1',
                         fontSize: '14px',
                         overflowWrap: 'anywhere'
                       }}
@@ -1276,7 +1276,7 @@ function App() {
 
                     <span
                       style={{
-                        color: '#d8b778',
+                        color: '#f5f5f1',
                         fontSize: '14px',
                         fontWeight: 600,
                         marginTop: '10px'
@@ -1366,10 +1366,10 @@ function App() {
                 position: 'relative',
                 boxSizing: 'border-box',
                 border:
-                  '1px solid rgba(214, 173, 96, 0.45)',
+                  '1px solid rgba(229, 9, 20, 0.45)',
                 borderRadius: '18px',
                 background:
-                  'linear-gradient(145deg, #1c1915, #0e0d0b)',
+                  'linear-gradient(145deg, #1b1113, #0e0d0b)',
                 boxShadow:
                   '0 30px 100px rgba(0, 0, 0, 0.7)',
                 padding: '24px'
@@ -1388,9 +1388,9 @@ function App() {
                   height: '42px',
                   borderRadius: '50%',
                   border:
-                    '1px solid rgba(214, 173, 96, 0.5)',
-                  background: '#211c15',
-                  color: '#e4c78f',
+                    '1px solid rgba(229, 9, 20, 0.5)',
+                  background: '#211416',
+                  color: '#f5f5f1',
                   fontSize: '25px',
                   cursor: 'pointer',
                   display: 'flex',
@@ -1462,7 +1462,7 @@ function App() {
               >
                 <span
                   style={{
-                    color: '#c6a36a',
+                    color: '#e50914',
                     fontSize: '12px',
                     letterSpacing: '2px'
                   }}
@@ -1473,7 +1473,7 @@ function App() {
 
                 <h2
                   style={{
-                    color: '#f7f2e8',
+                    color: '#f5f5f1',
                     fontSize: 'clamp(24px, 4vw, 36px)',
                     margin: '12px 0'
                   }}
@@ -1483,7 +1483,7 @@ function App() {
 
                 <p
                   style={{
-                    color: '#aaa49a',
+                    color: '#b8b8b8',
                     fontSize: '15px',
                     lineHeight: 1.8,
                     maxWidth: '800px'
@@ -1505,10 +1505,10 @@ function App() {
                       key={tag}
                       style={{
                         border:
-                          '1px solid rgba(214, 173, 96, 0.3)',
+                          '1px solid rgba(229, 9, 20, 0.35)',
                         borderRadius: '30px',
                         padding: '8px 13px',
-                        color: '#d8b778',
+                        color: '#f5f5f1',
                         fontSize: '12px'
                       }}
                     >
@@ -1528,8 +1528,8 @@ function App() {
                       marginTop: '24px',
                       padding: '12px 18px',
                       borderRadius: '8px',
-                      background: '#d6ad60',
-                      color: '#15120d',
+                      background: '#e50914',
+                      color: '#ffffff',
                       fontWeight: 700,
                       textDecoration: 'none'
                     }}
@@ -1547,4 +1547,5 @@ function App() {
 }
 
 export default App
+
 

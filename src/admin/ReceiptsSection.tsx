@@ -317,7 +317,7 @@ export default function ReceiptsSection() {
     boxSizing: 'border-box',
     padding: '12px 13px',
     border: `1px solid ${border}`,
-    borderRadius: 8,
+    borderRadius: 4,
     background: '#141414',
     color: '#F5F5F1',
     fontSize: 14,
@@ -357,12 +357,12 @@ export default function ReceiptsSection() {
   return (
     <div>
       <style>{`
-        .dp-receipt-card { background:${panel}; border:1px solid #3A3A3A; border-radius:16px; padding:24px; }
+        .dp-receipt-card { background:${panel}; border:1px solid #3A3A3A; border-radius:9px; padding:24px; }
         .dp-receipt-actions { display:flex; flex-wrap:wrap; gap:8px; }
         .dp-receipt-table { width:100%; border-collapse:collapse; min-width:850px; font-size:13px; }
         .dp-receipt-table th { color:${accent}; text-align:left; border-bottom:1px solid ${border}; padding:13px 10px; }
         .dp-receipt-table td { color:#D7D7D2; border-bottom:1px solid #303030; padding:14px 10px; }
-        .dp-receipt-preview { max-width:760px; margin:24px auto; padding:42px; background:#181818; color:#F5F5F1; border:1px solid #E50914; border-radius:12px; box-shadow:0 18px 55px rgba(0,0,0,.25); }
+        .dp-receipt-preview { max-width:760px; margin:24px auto; padding:42px; background:#181818; color:#F5F5F1; border:1px solid #E50914; border-radius:8px; box-shadow:0 18px 55px rgba(0,0,0,.25); }
         .dp-receipt-accent { color:#E50914; }
         @media print {
           @page { size: A4 portrait; margin: 0; }
@@ -376,7 +376,7 @@ export default function ReceiptsSection() {
       `}</style>
 
       <section className="dp-receipt-card" style={{ marginBottom: 22 }}>
-        <h2 style={{ color: accent, fontFamily: 'Georgia, serif', fontSize: 23, marginTop: 0 }}>
+        <h2 style={{ color: accent, fontFamily: 'Impact, Arial Narrow, Arial, sans-serif', fontSize: 23, marginTop: 0 }}>
           Create a Receipt
         </h2>
         <p style={{ color: '#B3B3B3', fontSize: 13, lineHeight: 1.7 }}>
@@ -435,7 +435,7 @@ export default function ReceiptsSection() {
               </div>
             )}
 
-            <button type="submit" disabled={saving || !paymentId} style={{ marginTop: 18, padding: '12px 18px', border: '1px solid #E50914', borderRadius: 8, background: accent, color: '#FFFFFF', fontWeight: 700, cursor: saving ? 'wait' : 'pointer' }}>
+            <button type="submit" disabled={saving || !paymentId} style={{ marginTop: 18, padding: '12px 18px', border: '1px solid #E50914', borderRadius: 4, background: accent, color: '#FFFFFF', fontWeight: 700, cursor: saving ? 'wait' : 'pointer' }}>
               {saving ? 'CREATING RECEIPT...' : 'CREATE RECEIPT'}
             </button>
           </form>
@@ -448,13 +448,13 @@ export default function ReceiptsSection() {
       {preview && (
         <section className="dp-receipt-card dp-receipt-no-print" style={{ marginBottom: 22 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
-            <h2 style={{ color: accent, fontFamily: 'Georgia, serif', fontSize: 21, margin: 0 }}>Receipt Preview</h2>
+            <h2 style={{ color: accent, fontFamily: 'Impact, Arial Narrow, Arial, sans-serif', fontSize: 21, margin: 0 }}>Receipt Preview</h2>
             <div className="dp-receipt-actions">
-              <button type="button" onClick={() => handlePrint(preview)} style={{ padding: '9px 13px', border: '1px solid #E50914', borderRadius: 8, background: accent, color: '#FFFFFF', fontWeight: 700, cursor: 'pointer' }}>PRINT / SAVE PDF</button>
+              <button type="button" onClick={() => handlePrint(preview)} style={{ padding: '9px 13px', border: '1px solid #E50914', borderRadius: 4, background: accent, color: '#FFFFFF', fontWeight: 700, cursor: 'pointer' }}>PRINT / SAVE PDF</button>
               {getWhatsAppLink(preview) ? (
-                <a href={getWhatsAppLink(preview)} target="_blank" rel="noreferrer" style={{ display: 'inline-block', padding: '9px 13px', border: '1px solid #39734B', borderRadius: 8, background: '#14271B', color: '#B9E8C7', textDecoration: 'none', fontWeight: 700 }}>OPEN WHATSAPP</a>
+                <a href={getWhatsAppLink(preview)} target="_blank" rel="noreferrer" style={{ display: 'inline-block', padding: '9px 13px', border: '1px solid #E50914', borderRadius: 4, background: '#241416', color: '#F5F5F1', textDecoration: 'none', fontWeight: 700 }}>OPEN WHATSAPP</a>
               ) : (
-                <button type="button" disabled title="Add a phone number to the client record first" style={{ padding: '9px 13px', border: '1px solid #3A3A3A', borderRadius: 8, background: '#241416', color: '#8B8B8B' }}>CLIENT PHONE NEEDED</button>
+                <button type="button" disabled title="Add a phone number to the client record first" style={{ padding: '9px 13px', border: '1px solid #3A3A3A', borderRadius: 4, background: '#241416', color: '#8B8B8B' }}>CLIENT PHONE NEEDED</button>
               )}
             </div>
           </div>
@@ -463,7 +463,7 @@ export default function ReceiptsSection() {
       )}
 
       <section className="dp-receipt-card">
-        <h2 style={{ color: accent, fontFamily: 'Georgia, serif', fontSize: 23, marginTop: 0 }}>Receipts List ({receipts.length})</h2>
+        <h2 style={{ color: accent, fontFamily: 'Impact, Arial Narrow, Arial, sans-serif', fontSize: 23, marginTop: 0 }}>Receipts List ({receipts.length})</h2>
         {loading ? <p style={{ color: '#B3B3B3' }}>Loading receipts...</p> : receipts.length === 0 ? <p style={{ color: '#B3B3B3', lineHeight: 1.7 }}>No receipts have been created yet.</p> : (
           <div style={{ width: '100%', overflowX: 'auto' }}>
             <table className="dp-receipt-table">
@@ -477,10 +477,10 @@ export default function ReceiptsSection() {
                   <td>{money(Number(receipt.amount), receipt.currency)}</td>
                   <td>{new Date(`${receipt.issue_date}T00:00:00`).toLocaleDateString()}</td>
                   <td><div className="dp-receipt-actions">
-                    <button type="button" onClick={() => setPreview(receipt)} style={{ padding: '8px 10px', border: '1px solid #E50914', borderRadius: 7, background: '#241416', color: '#E50914', cursor: 'pointer' }}>View</button>
-                    <button type="button" onClick={() => void handleResendEmail(receipt)} disabled={Boolean(resendingId)} style={{ padding: '8px 10px', border: '1px solid #E50914', borderRadius: 7, background: '#241416', color: '#F5F5F1', cursor: resendingId ? 'wait' : 'pointer', opacity: resendingId && resendingId !== receipt.id ? 0.6 : 1 }}>{resendingId === receipt.id ? 'Sending...' : 'Resend Email'}</button>
-                    <button type="button" onClick={() => handlePrint(receipt)} style={{ padding: '8px 10px', border: '1px solid #E50914', borderRadius: 7, background: accent, color: '#FFFFFF', fontWeight: 700, cursor: 'pointer' }}>Print / PDF</button>
-                    {whatsappLink && <a href={whatsappLink} target="_blank" rel="noreferrer" style={{ display: 'inline-block', padding: '8px 10px', border: '1px solid #39734B', borderRadius: 7, background: '#14271B', color: '#B9E8C7', textDecoration: 'none' }}>WhatsApp</a>}
+                    <button type="button" onClick={() => setPreview(receipt)} style={{ padding: '8px 10px', border: '1px solid #E50914', borderRadius: 4, background: '#241416', color: '#E50914', cursor: 'pointer' }}>View</button>
+                    <button type="button" onClick={() => void handleResendEmail(receipt)} disabled={Boolean(resendingId)} style={{ padding: '8px 10px', border: '1px solid #E50914', borderRadius: 4, background: '#241416', color: '#F5F5F1', cursor: resendingId ? 'wait' : 'pointer', opacity: resendingId && resendingId !== receipt.id ? 0.6 : 1 }}>{resendingId === receipt.id ? 'Sending...' : 'Resend Email'}</button>
+                    <button type="button" onClick={() => handlePrint(receipt)} style={{ padding: '8px 10px', border: '1px solid #E50914', borderRadius: 4, background: accent, color: '#FFFFFF', fontWeight: 700, cursor: 'pointer' }}>Print / PDF</button>
+                    {whatsappLink && <a href={whatsappLink} target="_blank" rel="noreferrer" style={{ display: 'inline-block', padding: '8px 10px', border: '1px solid #E50914', borderRadius: 4, background: '#241416', color: '#F5F5F1', textDecoration: 'none' }}>WhatsApp</a>}
                   </div></td>
                 </tr>
               })}</tbody>
@@ -520,8 +520,8 @@ function ReceiptPaper({
   const isPaidInFull = balanceDue !== null && balanceDue <= 0
 
   return (
-    <div style={{ background: '#181818', color: '#F5F5F1', fontFamily: 'Arial, sans-serif', padding: 38, borderRadius: 10 }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 20, alignItems: 'flex-start', borderBottom: '2px solid #B20710', paddingBottom: 22 }}>
+    <div style={{ background: '#181818', color: '#F5F5F1', fontFamily: 'Arial, sans-serif', padding: 38, borderRadius: 8 }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 20, alignItems: 'flex-start', borderBottom: '2px solid #E50914', paddingBottom: 22 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
           <img src="/dp-logo.png" alt="DP Creative Studio" style={{ width: 86, height: 72, objectFit: 'contain' }} />
           <div>
@@ -530,7 +530,7 @@ function ReceiptPaper({
           </div>
         </div>
         <div style={{ textAlign: 'right' }}>
-          <div style={{ color: '#E50914', fontFamily: 'Georgia, serif', fontSize: 25, fontWeight: 700 }}>PAYMENT RECEIPT</div>
+          <div style={{ color: '#E50914', fontFamily: 'Impact, Arial Narrow, Arial, sans-serif', fontSize: 25, fontWeight: 700 }}>PAYMENT RECEIPT</div>
           <div style={{ marginTop: 8, color: '#8B8B8B', fontSize: 12 }}>Receipt No. <strong style={{ color: '#F5F5F1' }}>{receipt.receipt_number}</strong></div>
           <div style={{ marginTop: 4, color: '#8B8B8B', fontSize: 12 }}>Issued {new Date(`${receipt.issue_date}T00:00:00`).toLocaleDateString()}</div>
         </div>
@@ -596,7 +596,7 @@ function ReceiptPaper({
           <div style={{ color: '#E50914', fontSize: 10, letterSpacing: 1.5, fontWeight: 700 }}>PAYMENT RECEIVED</div>
           <div style={{ marginTop: 5, color: '#8B8B8B', fontSize: 12 }}>Thank you for choosing DP Creative Studio.</div>
         </div>
-        <div style={{ padding: '7px 13px', border: '1px solid #E50914', borderRadius: 20, color: isPaidInFull ? '#39734B' : '#E50914', fontSize: 11, fontWeight: 700, letterSpacing: 1 }}>
+        <div style={{ padding: '7px 13px', border: '1px solid #E50914', borderRadius: 4, color: isPaidInFull ? '#39734B' : '#E50914', fontSize: 11, fontWeight: 700, letterSpacing: 1 }}>
           {projectBudget === null ? 'PAYMENT RECEIVED' : isPaidInFull ? 'PAID IN FULL' : 'PARTIAL PAYMENT'}
         </div>
       </div>
@@ -604,5 +604,6 @@ function ReceiptPaper({
     </div>
   )
 }
+
 
 

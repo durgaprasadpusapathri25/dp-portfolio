@@ -19,7 +19,7 @@ const inputStyle: React.CSSProperties = {
   boxSizing: 'border-box',
   padding: '12px 13px',
   border: '1px solid #3A3A3A',
-  borderRadius: 8,
+  borderRadius: 4,
   background: '#141414',
   color: '#F5F5F1',
   fontSize: 14,
@@ -168,7 +168,7 @@ export default function StartProjectForm() {
           background: 'linear-gradient(135deg, #E50914, #B20710)',
           color: '#FFFFFF',
           border: 0,
-          borderRadius: 7,
+          borderRadius: 4,
           fontWeight: 700,
           fontSize: 14,
           letterSpacing: '0.5px',
@@ -209,7 +209,7 @@ export default function StartProjectForm() {
                 boxSizing: 'border-box',
                 padding: 26,
                 border: '1px solid #3A3A3A',
-                borderRadius: 16,
+                borderRadius: 6,
                 background: '#181818',
                 color: '#F5F5F1',
                 boxShadow: '0 24px 80px rgba(0,0,0,.55)',
@@ -236,7 +236,7 @@ export default function StartProjectForm() {
                   <h2
                     id="start-project-title"
                     style={{
-                      fontFamily: 'Georgia, serif',
+                      fontFamily: "Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif",
                       fontSize: 28,
                       margin: 0,
                     }}
@@ -252,7 +252,7 @@ export default function StartProjectForm() {
                   aria-label="Close project form"
                   style={{
                     border: '1px solid #3A3A3A',
-                    borderRadius: 8,
+                    borderRadius: 4,
                     padding: '7px 11px',
                     background: '#141414',
                     color: '#E50914',
@@ -271,7 +271,7 @@ export default function StartProjectForm() {
                     marginTop: 24,
                     padding: 18,
                     border: '1px solid #3A3A3A',
-                    borderRadius: 10,
+                    borderRadius: 6,
                     background: '#241416',
                     color: '#F5F5F1',
                     lineHeight: 1.7,
@@ -287,7 +287,7 @@ export default function StartProjectForm() {
                       marginTop: 16,
                       padding: '11px 16px',
                       border: 0,
-                      borderRadius: 7,
+                      borderRadius: 4,
                       background: '#E50914',
                       color: '#FFFFFF',
                       fontWeight: 700,
@@ -491,7 +491,7 @@ export default function StartProjectForm() {
                       marginTop: 18,
                       padding: '13px 20px',
                       border: '1px solid #E50914',
-                      borderRadius: 8,
+                      borderRadius: 4,
                       background: '#E50914',
                       color: '#FFFFFF',
                       fontWeight: 700,
@@ -510,3 +510,4 @@ export default function StartProjectForm() {
     </>
   )
 }
+
