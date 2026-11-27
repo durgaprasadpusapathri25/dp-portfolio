@@ -98,8 +98,8 @@ Deno.serve(async (request) => {
       return jsonResponse({ error: "Add an email address to this client before sending the receipt." }, 400)
     }
 
-    let payment: any = null
-    let project: any = null
+    let payment: { payment_method: string | null; project_id: string | null; payment_status: string | null } | null = null
+    let project: { project_name: string | null; budget: number | string | null } | null = null
     if (receipt.payment_id) {
       const { data, error } = await supabase
         .from("payments")
@@ -315,4 +315,5 @@ Deno.serve(async (request) => {
     return jsonResponse({ error: error instanceof Error ? error.message : "Unexpected email error." }, 500)
   }
 })
+
 

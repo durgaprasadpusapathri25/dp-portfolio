@@ -43,6 +43,37 @@ const navigation = [
   { label: 'Contact', href: '#contact' }
 ]
 
+const explorationEpisodes = [
+  {
+    number: 'EPISODE 01',
+    title: 'Selected Works',
+    subtitle: 'Websites, visuals & video',
+    href: '#work',
+    style: 'episode-projects'
+  },
+  {
+    number: 'EPISODE 02',
+    title: 'About Me',
+    subtitle: 'The person behind the work',
+    href: '#about',
+    style: 'episode-about'
+  },
+  {
+    number: 'EPISODE 03',
+    title: 'Services',
+    subtitle: 'What I create for clients',
+    href: '#services',
+    style: 'episode-services'
+  },
+  {
+    number: 'FINALE',
+    title: 'Let’s Build',
+    subtitle: 'Start a project together',
+    href: '#contact',
+    style: 'episode-contact'
+  }
+]
+
 const viewerProfiles = [
   {
     id: 'owner',
@@ -626,82 +657,138 @@ function App() {
 
       {!isAllWorksPage && (
         <section className="hero-section" id="home">
-          <motion.p
-            className="eyebrow"
-            {...reveal(0.15)}
-          >
-            WELCOME TO MY DIGITAL WORLD
-          </motion.p>
+          <motion.div className="hero-copy">
+            <motion.p className="eyebrow" {...reveal(0.15)}>
+              A DP CREATIVE STUDIO ORIGINAL
+            </motion.p>
 
-          <motion.h1
-            initial={{
-              opacity: reduceMotion ? 1 : 0,
-              y: reduceMotion ? 0 : 70,
-              filter: reduceMotion ? 'none' : 'blur(12px)'
-            }}
-            animate={{
-              opacity: 1,
-              y: 0,
-              filter: 'blur(0px)'
-            }}
-            transition={{
-              duration: reduceMotion ? 0 : 1.2,
-              delay: reduceMotion ? 0 : 0.3,
-              ease: [0.22, 1, 0.36, 1]
-            }}
-          >
-            I Turn Creative Ideas
-            <br />
-            Into <span>Digital Experiences.</span>
-          </motion.h1>
+            <motion.h1
+              initial={{
+                opacity: reduceMotion ? 1 : 0,
+                y: reduceMotion ? 0 : 70,
+                filter: reduceMotion ? 'none' : 'blur(12px)'
+              }}
+              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+              transition={{
+                duration: reduceMotion ? 0 : 1.2,
+                delay: reduceMotion ? 0 : 0.3,
+                ease: [0.22, 1, 0.36, 1]
+              }}
+            >
+              DURGA <span>PRASAD</span>
+            </motion.h1>
 
-          <motion.p
-            className="hero-description"
-            {...reveal(0.65, 35)}
-          >
-            I'm Durga Prasad, a freelance digital creator
-            crafting modern websites, striking visuals,
-            engaging videos, and memorable digital experiences.
-          </motion.p>
+            <motion.p className="hero-role" {...reveal(0.48, 25)}>
+              FREELANCE DIGITAL CREATOR
+              <span aria-hidden="true"> · </span>
+              WEBSITES · VISUALS · VIDEO
+            </motion.p>
 
-          <motion.div
-            className="hero-actions"
-            {...reveal(0.85, 30)}
-          >
-            <a href="#work" className="primary-button">
-              Explore My Work ↗
-            </a>
+            <motion.p className="hero-description" {...reveal(0.65, 35)}>
+              I'm Durga Prasad, a freelance digital creator crafting modern
+              websites, striking visuals, engaging videos, and memorable digital
+              experiences.
+            </motion.p>
 
-            <a href="#contact" className="secondary-button">
-              Let's Work Together
-            </a>
+            <motion.div className="hero-actions" {...reveal(0.85, 30)}>
+              <a href="#work" className="primary-button">
+                <span aria-hidden="true">▶</span> View My Work
+              </a>
+              {profileSettings.resume_url ? (
+                <a
+                  href={profileSettings.resume_url}
+                  className="secondary-button"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span aria-hidden="true">▶</span> Play Resume
+                </a>
+              ) : (
+                <a href="#contact" className="secondary-button">
+                  Let’s Build Together
+                </a>
+              )}
+            </motion.div>
+
+            <motion.p className="hero-signature" {...reveal(1.1, 20)}>
+              DURGA PRASAD <span>— DIGITAL CREATOR</span>
+            </motion.p>
+
+            <motion.a
+              href="#explore"
+              className="scroll-indicator"
+              aria-label="Scroll to continue exploring"
+              {...reveal(1.4, 15)}
+            >
+              <span>CONTINUE EXPLORING</span>
+              <span className="scroll-arrow" aria-hidden="true">↓</span>
+            </motion.a>
           </motion.div>
 
-          <motion.p
-            className="hero-signature"
-            {...reveal(1.1, 20)}
+          <motion.div
+            className="hero-poster"
+            initial={{ opacity: reduceMotion ? 1 : 0, x: reduceMotion ? 0 : 45, scale: reduceMotion ? 1 : 0.96 }}
+            animate={{ opacity: 1, x: 0, scale: 1 }}
+            transition={{ duration: reduceMotion ? 0 : 1, delay: reduceMotion ? 0 : 0.35, ease: [0.22, 1, 0.36, 1] }}
           >
-            DURGA PRASAD{' '}
-            <span>— FREELANCE DIGITAL CREATOR</span>
-          </motion.p>
+            <img src="/dp-portrait.png" alt="Durga Prasad" />
+            <div className="hero-poster-shade" />
+            <div className="hero-poster-topline">
+              <span>DP CREATIVE STUDIO</span>
+              <span>01 / ORIGINAL</span>
+            </div>
+            <div className="hero-poster-caption">
+              <span>CREATIVE PROFILE</span>
+              <strong>Durga<br />Prasad</strong>
+              <small>Ideas into digital experiences.</small>
+            </div>
+            <span className="hero-poster-mark" aria-hidden="true">DP</span>
+          </motion.div>
+        </section>
+      )}
 
-          <motion.a
-            href="#work"
-            className="scroll-indicator"
-            aria-label="Scroll to explore my work"
-            {...reveal(1.4, 15)}
-          >
-            <span>SCROLL TO EXPLORE</span>
-            <span className="scroll-arrow" aria-hidden="true">
-              ↓
-            </span>
-          </motion.a>
+      {!isAllWorksPage && (
+        <section className="episode-section" id="explore" aria-labelledby="episode-heading">
+          <div className="episode-heading">
+            <div>
+              <p className="eyebrow">THE DP COLLECTION</p>
+              <h2 id="episode-heading">Continue <span>Exploring</span></h2>
+            </div>
+            <span className="episode-note">Choose your next stop</span>
+          </div>
+          <div className="episode-track">
+            {explorationEpisodes.map((episode, index) => (
+              <motion.a
+                className={`episode-card ${episode.style}`}
+                href={episode.href}
+                key={episode.number}
+                initial={{
+                  opacity: reduceMotion ? 1 : 0,
+                  y: reduceMotion ? 0 : 42,
+                  scale: reduceMotion ? 1 : 0.97
+                }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, amount: 0.25 }}
+                whileHover={reduceMotion ? undefined : { y: -6, scale: 1.02 }}
+                transition={{
+                  duration: reduceMotion ? 0 : 0.75,
+                  delay: reduceMotion ? 0 : index * 0.12,
+                  ease: [0.22, 1, 0.36, 1]
+                }}
+              >
+                <span className="episode-number">{episode.number}</span>
+                <strong>{episode.title}</strong>
+                <span className="episode-subtitle">{episode.subtitle}</span>
+                <span className="episode-arrow" aria-hidden="true">↗</span>
+              </motion.a>
+            ))}
+          </div>
         </section>
       )}
 
       <section className="preview-section" id="work">
         <motion.div className="work-intro" {...scrollReveal}>
-          <p className="eyebrow">MY CREATIVE SPACE</p>
+          <p className="eyebrow">DP ORIGINALS</p>
 
           <h2>
             {isAllWorksPage ? (
@@ -1102,7 +1189,7 @@ function App() {
                 {...scrollReveal}
               >
                 <p className="eyebrow">
-                  THE PERSON BEHIND THE WORK
+                  THE FULL STORY
                 </p>
 
                 <h2>
@@ -1155,7 +1242,7 @@ function App() {
                 textAlign: 'center'
               }}
             >
-              <p className="eyebrow">LET'S CONNECT</p>
+              <p className="eyebrow">THE NEXT CHAPTER</p>
 
               <h2>
                 Let's Create <span>Something Great.</span>

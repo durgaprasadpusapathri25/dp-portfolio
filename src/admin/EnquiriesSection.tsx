@@ -45,21 +45,45 @@ export default function EnquiriesSection() {
         .order('created_at', { ascending: false })
 
       if (error) throw error
-
       setEnquiries((data ?? []) as Enquiry[])
     } catch (error) {
       setErrorMessage(
-        error instanceof Error
-          ? error.message
-          : 'Unable to load enquiries.',
+        error instanceof Error ? error.message : 'Unable to load enquiries.',
       )
     } finally {
       setLoading(false)
     }
   }
-
   useEffect(() => {
-    void loadEnquiries()
+    let cancelled = false
+
+    const fetchEnquiries = async () => {
+      try {
+        const { data, error } = await supabase
+          .from('enquiries')
+          .select(
+            'id, client_name, email, phone, service, project_name, description, budget, start_date, due_date, status, created_at',
+          )
+          .order('created_at', { ascending: false })
+
+        if (error) throw error
+        if (!cancelled) setEnquiries((data ?? []) as Enquiry[])
+      } catch (error) {
+        if (!cancelled) {
+          setErrorMessage(
+            error instanceof Error ? error.message : 'Unable to load enquiries.',
+          )
+        }
+      } finally {
+        if (!cancelled) setLoading(false)
+      }
+    }
+
+    void fetchEnquiries()
+
+    return () => {
+      cancelled = true
+    }
   }, [])
 
   const handleUpdateStatus = async (
@@ -209,7 +233,7 @@ export default function EnquiriesSection() {
   const panelStyle: React.CSSProperties = {
     background: '#181818',
     border: '1px solid #3A3A3A',
-    borderRadius: 9,
+    borderRadius: 16,
     padding: 22,
   }
 
@@ -222,7 +246,7 @@ export default function EnquiriesSection() {
 
   const buttonStyle: React.CSSProperties = {
     border: '1px solid #E50914',
-    borderRadius: 4,
+    borderRadius: 7,
     padding: '8px 10px',
     background: '#241416',
     color: '#E50914',
@@ -247,7 +271,7 @@ export default function EnquiriesSection() {
             <h2
               style={{
                 color: accent,
-                fontFamily: 'Impact, Arial Narrow, Arial, sans-serif',
+                fontFamily: 'Georgia, serif',
                 fontSize: 23,
                 margin: '0 0 8px',
               }}
@@ -317,7 +341,7 @@ export default function EnquiriesSection() {
         <h2
           style={{
             color: accent,
-            fontFamily: 'Impact, Arial Narrow, Arial, sans-serif',
+            fontFamily: 'Georgia, serif',
             fontSize: 22,
             marginTop: 0,
           }}
@@ -469,7 +493,7 @@ export default function EnquiriesSection() {
                                   : accent,
                             background: '#241416',
                             border: '1px solid #3A3A3A',
-                            borderRadius: 4,
+                            borderRadius: 20,
                             padding: '5px 9px',
                             fontSize: 12,
                             whiteSpace: 'nowrap',
@@ -526,8 +550,6 @@ export default function EnquiriesSection() {
                               style={{
                                 ...buttonStyle,
                                 color: '#D7D7D2',
-                                background: '#181818',
-                                borderColor: '#454545',
                               }}
                               disabled={busyEnquiryId !== null}
                               onClick={() =>
@@ -569,5 +591,7 @@ export default function EnquiriesSection() {
     </div>
   )
 }
+
+
 
 

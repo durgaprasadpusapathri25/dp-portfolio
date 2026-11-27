@@ -1,4 +1,3 @@
-
 import { StrictMode, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import type { Session } from '@supabase/supabase-js'
@@ -11,12 +10,13 @@ import { supabase } from './supabase'
 
 type AdminStatus = 'checking' | 'login' | 'authorized' | 'denied'
 
-function AdminArea() {
+export function AdminArea() {
   const [status, setStatus] = useState<AdminStatus>('checking')
 
   useEffect(() => {
     let active = true
     let requestId = 0
+    let authEventReceived = false
 
     async function verifyAdmin(session: Session | null) {
       const currentRequest = ++requestId
@@ -49,13 +49,16 @@ function AdminArea() {
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((_event, session) => {
+      authEventReceived = true
       void verifyAdmin(session)
     })
 
     void supabase.auth.getSession().then(({ data }) => {
-      if (active && status === 'checking') {
+      if (active && !authEventReceived) {
         void verifyAdmin(data.session)
       }
+    }).catch(() => {
+      if (active && !authEventReceived) setStatus('denied')
     })
 
     return () => {
@@ -71,7 +74,7 @@ function AdminArea() {
         style={{
           minHeight: '100vh',
           background: '#090909',
-          color: '#D7B477',
+          color: '#E50914',
           display: 'grid',
           placeItems: 'center',
           fontFamily: 'Arial, sans-serif',
@@ -92,7 +95,7 @@ function AdminArea() {
         style={{
           minHeight: '100vh',
           background: '#090909',
-          color: '#E4C78F',
+          color: '#F5F5F1',
           display: 'grid',
           placeItems: 'center',
           padding: 24,
@@ -102,9 +105,7 @@ function AdminArea() {
       >
         <div>
           <h1>Access Restricted</h1>
-          <p>
-            This account does not have verified admin access.
-          </p>
+          <p>This account does not have verified admin access.</p>
           <button
             onClick={() => {
               void supabase.auth.signOut({ scope: 'local' })
@@ -112,10 +113,10 @@ function AdminArea() {
             style={{
               marginTop: 20,
               padding: '12px 24px',
-              background: '#D7B477',
-              color: '#15110B',
+              background: '#E50914',
+              color: '#FFFFFF',
               border: 'none',
-              borderRadius: 8,
+              borderRadius: 4,
               cursor: 'pointer',
               fontWeight: 700,
             }}
@@ -130,9 +131,8 @@ function AdminArea() {
   return <AdminDashboard />
 }
 
-function Root() {
-  const path =
-    window.location.pathname.replace(/\/+$/, '') || '/'
+export function Root() {
+  const path = window.location.pathname.replace(/\/+$/, '') || '/'
 
   if (path === '/admin') {
     return <AdminArea />
